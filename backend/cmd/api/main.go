@@ -20,6 +20,8 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+
+	fmt.Println("Server running at http://localhost:8080")
 }
 
 func healthHandler(w http.ResponseWriter, r *http.Request) {
