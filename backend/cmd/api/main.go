@@ -4,14 +4,16 @@ import (
 	"fmt"
 	"log"
 	"net/http"
+	v1 "newsletter-engine/cmd/api/v1"
 )
 
 func main() {
 	fmt.Println("Newsletter Engine")
 
 	mux := http.NewServeMux()
+	mux.HandleFunc("GET /health", healthHandler)
 
-	mux.HandleFunc("/health", healthHandler)
+	v1.RegisterV1Routes(mux)
 
 	err := http.ListenAndServe(":8080", mux)
 
